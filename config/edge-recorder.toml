@@ -1,0 +1,28 @@
+# Default Raspi5 <-> EDGE Raw NMEA recorder config.
+#
+# Verified EDGE Ethernet path:
+#   Raspi5/laptop side: 169.254.32.89/16
+#   EDGE eth0:          169.254.32.88/16
+#   EDGE TCP server:    169.254.32.88:12345
+
+[edge]
+host = "169.254.32.88"
+port = 12345
+connect_timeout_seconds = 5.0
+read_size = 16384
+stale_after_seconds = 3.0
+reconnect_initial_seconds = 0.5
+reconnect_max_seconds = 10.0
+max_line_length = 8192
+ingest_batch_size = 100
+ingest_batch_max_wait_ms = 100
+
+[storage]
+root = "data"
+retention_days = 30
+warning_free_mb = 5120
+raw_pause_free_mb = 2048
+write_pause_free_mb = 512
+
+[runtime]
+status_interval_seconds = 10.0

@@ -1,0 +1,17 @@
+[Unit]
+Description=GNSS EDGE Raw NMEA recorder
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/GNSS-RTK
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/GNSS-RTK/.venv/bin/gnss-edge-recorder --config /etc/gnss-rtk/edge-recorder.toml run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

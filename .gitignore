@@ -1,0 +1,16 @@
+# Local credentials and private agent notes
+.env
+.env.*
+!.env.example
+.llm-wiki/
+
+# Python/runtime artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Recorder output
+data/
+logs/
