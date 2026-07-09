@@ -1,0 +1,18 @@
+serial:
+  source: tcp_client
+  network_host: 169.254.32.88
+  network_port: 12345
+  network_connect_timeout_seconds: 5
+  network_read_size: 16384
+  reconnect_initial_ms: 500
+  reconnect_max_ms: 10000
+  stale_after_seconds: 3
+  max_line_length: 8192
+  queue_max_size: 10000
+  ingest_batch_size: 100
+  ingest_batch_max_wait_ms: 100
+server:
+  host: 0.0.0.0
+  port: 8765
+  token_mode: per_run
+  allow_debug_ingest: false

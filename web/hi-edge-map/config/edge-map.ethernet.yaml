@@ -1,0 +1,30 @@
+serial:
+  # Use tcp_client when the PC connects to the EDGE receiver.
+  # Use tcp_server or udp when the receiver pushes data to this PC.
+  source: tcp_client
+  network_host: 192.168.0.10
+  network_port: 4001
+  network_connect_timeout_seconds: 5
+  network_read_size: 16384
+  reconnect_initial_ms: 500
+  reconnect_max_ms: 10000
+  stale_after_seconds: 3
+  max_line_length: 8192
+  queue_max_size: 10000
+  ingest_batch_size: 100
+  ingest_batch_max_wait_ms: 100
+storage:
+  warning_free_mb: 5120
+  raw_pause_free_mb: 2048
+  write_pause_free_mb: 512
+  retention_days: 30
+server:
+  host: 127.0.0.1
+  port: 8765
+  token_mode: per_run
+  allow_debug_ingest: false
+map:
+  online_tiles: false
+  fallback_grid: true
+replay:
+  enabled: true

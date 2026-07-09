@@ -53,6 +53,19 @@ SQLite에는 `sessions`, `raw_sentences`, `positions`, `fix_snapshots`, `satelli
 .venv/bin/gnss-edge-recorder --config config/edge-recorder.toml export-csv --session latest
 ```
 
+## HI-EDGE 진단 웹 앱
+
+`web/hi-edge-map`에는 HI-EDGE RS232/Ethernet NMEA 스트림을 로컬 웹 UI로
+확인하는 FastAPI 기반 진단 앱이 포함되어 있습니다.
+
+```bash
+cd web/hi-edge-map
+python3 -m venv app/.venv
+app/.venv/bin/pip install -r app/requirements.txt
+PYTHONPATH=app app/.venv/bin/python -m pytest app/tests -q
+./app/scripts/start.sh
+```
+
 ## 설정
 
 `config/edge-recorder.toml`에서 EDGE 주소, 포트, 재연결 간격, 저장 위치를 바꿀 수 있습니다. 주요 환경변수:

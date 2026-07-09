@@ -1,0 +1,28 @@
+serial:
+  source: file
+  port: COM14
+  baud_rate: 115200
+  data_bits: 8
+  parity: none
+  stop_bits: 1
+  reconnect_initial_ms: 500
+  reconnect_max_ms: 10000
+  stale_after_seconds: 3
+  max_line_length: 1024
+  fixture_path: app/tests/fixtures/track.nmea
+  fixture_interval_ms: 200
+storage:
+  warning_free_mb: 5120
+  raw_pause_free_mb: 2048
+  write_pause_free_mb: 512
+  retention_days: 30
+server:
+  host: 127.0.0.1
+  port: 8765
+  token_mode: per_run
+  allow_debug_ingest: true
+map:
+  online_tiles: false
+  fallback_grid: true
+replay:
+  enabled: true

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>HI-EDGE Diagnostic Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="status-rail" aria-live="polite">
+      <div class="rail-item">
+        <span id="rail-port-label" class="label">Port</span>
+        <strong id="rail-port">COM14</strong>
+      </div>
+      <div class="rail-item">
+        <span id="rail-link-label" class="label">Serial</span>
+        <strong id="rail-serial">Checking</strong>
+      </div>
+      <div class="rail-item">
+        <span class="label">Fix</span>
+        <strong id="rail-fix">Waiting</strong>
+      </div>
+      <div class="rail-item">
+        <span class="label">Speed</span>
+        <strong id="rail-speed">unknown</strong>
+      </div>
+      <div class="rail-item">
+        <span class="label">Last NMEA</span>
+        <strong id="rail-last">Never</strong>
+      </div>
+      <div class="rail-item">
+        <span class="label">Storage</span>
+        <strong id="rail-storage">Checking</strong>
+      </div>
+      <div class="mode-control" role="group" aria-label="Map mode">
+        <button id="mode-live" class="mode active" data-mode="live">Live</button>
+        <button id="mode-paused" class="mode" data-mode="paused">Paused</button>
+        <button id="mode-replay" class="mode" data-mode="replay">Replay</button>
+        <button id="mode-analysis" class="mode" data-mode="analysis">Analysis</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="map-panel" aria-label="Map workspace">
+        <div id="map" class="map-grid">
+          <div id="no-fix" class="no-fix">
+            <h1>No Fix</h1>
+            <p>NMEA is being monitored. A marker appears only after a valid position arrives.</p>
+            <dl>
+              <div><dt>Fix quality</dt><dd id="empty-fix-quality">unknown</dd></div>
+              <div><dt>Satellites used</dt><dd id="empty-sats">unknown</dd></div>
+              <div><dt>HDOP</dt><dd id="empty-hdop">unknown</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div id="map-status" class="map-status">Grid fallback active</div>
+      </section>
+
+      <aside class="inspector" aria-label="Diagnostic inspector">
+        <section>
+          <h2>Connection</h2>
+          <dl id="connection-list"></dl>
+        </section>
+        <section>
+          <h2>Fix</h2>
+          <dl id="fix-list"></dl>
+        </section>
+        <section>
+          <h2>Motion</h2>
+          <dl id="motion-list"></dl>
+        </section>
+        <section>
+          <h2>Accuracy</h2>
+          <dl id="accuracy-list"></dl>
+        </section>
+        <section>
+          <h2>Storage</h2>
+          <dl id="storage-list"></dl>
+        </section>
+        <section id="analysis-section" class="analysis-section">
+          <h2>Analysis</h2>
+          <div id="analysis-content" class="analysis-content"></div>
+        </section>
+        <section>
+          <h2>Recordings</h2>
+          <div id="recording-list" class="recording-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="debug-drawer" aria-label="Debug drawer">
+      <div class="debug-header">
+        <h2>Raw NMEA</h2>
+        <span id="raw-source">Live</span>
+        <span id="recording-state" class="recording-state">Not recording</span>
+        <button id="recording-toggle">Start recording</button>
+        <button id="export-support">Support bundle</button>
+      </div>
+      <pre id="raw-tail" tabindex="0"></pre>
+      <div id="export-result" role="status"></div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

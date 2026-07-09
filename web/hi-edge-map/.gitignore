@@ -1,0 +1,11 @@
+.env
+.env.*
+.llm-wiki/
+
+app/.venv/
+app/**/__pycache__/
+app/.pytest_cache/
+*.pyc
+
+data/
+logs/
